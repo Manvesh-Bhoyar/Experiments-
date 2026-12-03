@@ -1,15 +1,30 @@
-// if (true) {
-//     let age = 20;
-//     const city = "Pune";
-//     var name = "Manvesh";
+// Callback function
 
+function Nature () {
+    console.log("nature is beautiful place for birds");
+}
 
-//     console.log(name);
-// }
+function birds (Callback) {
+    console.log("Birds generally live in Nature");
+    Callback();
+}
 
-// // console.log(name); // Manvesh
+function animals (Callback) {
+    console.log("Animal and Birds live together in Nature");
+    Callback();
+}
 
-// // console.log(age);  // Error
-// // console.log(city); // Error
+// callback all functions
 
+birds(function (){
+    animals(Nature);
+});
+
+console.log();
+
+animals(function(){
+   birds(Nature)
+})
+
+console.log();
 
