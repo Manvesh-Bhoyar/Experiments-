@@ -1,21 +1,19 @@
-class User {
-    constructor(name, email) {
-        this.name = name;
+class creva {
+    constructor (username, email, age){
+        this.username = username;
         this.email = email;
+        this.age = age;
     }
 
     login() {
-        console.log(this.name + " logged in");
+        console.log(this.username + " logged in");
+        console.log(this.email + " is verified");
+        console.log(this.age + " eligible");
     }
+       
 }
 
-class Creator extends User {
-    uploadVideo() {
-        console.log(this.name + " uploaded a video");
-    }
-}
+const creator1 = new creva("manvesh_1234","manveshbhoyar@creva.com", 20 );
 
-const creator1 = new Creator("Manvesh", "manvesh@gmail.com");
 
 creator1.login();
-creator1.uploadVideo();
