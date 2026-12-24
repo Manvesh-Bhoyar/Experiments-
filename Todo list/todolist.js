@@ -1,16 +1,21 @@
-class Student {
-    constructor(name, age) {
+class User {
+    constructor(name, email) {
         this.name = name;
-        this.age = age;
+        this.email = email;
     }
 
-    display() {
-        console.log("Name: " + this.name);
-        console.log("Age: " + this.age);
+    login() {
+        console.log(this.name + " logged in");
     }
 }
 
-// Creating an object
-const student1 = new Student("Manvesh", 20);
+class Creator extends User {
+    uploadVideo() {
+        console.log(this.name + " uploaded a video");
+    }
+}
 
-student1.display();
+const creator1 = new Creator("Manvesh", "manvesh@gmail.com");
+
+creator1.login();
+creator1.uploadVideo();
