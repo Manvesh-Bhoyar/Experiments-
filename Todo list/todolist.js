@@ -1,19 +1,56 @@
-class creva {
-    constructor (username, email, age){
-        this.username = username;
-        this.email = email;
-        this.age = age;
+
+const btn = document.getElementById('btn');
+const userinput = document.getElementById('userinput');
+const todolist = document.getElementById('todo-list');
+
+btn.addEventListener('click', function() {
+
+    // Get user input
+    const taskText = userinput.value.trim();
+
+    // Don't add empty tasks
+    if (taskText === "") {
+        return;
     }
 
-    login() {
-        console.log(this.username + " logged in");
-        console.log(this.email + " is verified");
-        console.log(this.age + " eligible");
-    }
-       
-}
+    // Create task container
+    const div = document.createElement('div');
 
-const creator1 = new creva("manvesh_1234","manveshbhoyar@creva.com", 20 );
+    // Create checkbox
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
 
+    // Create task text
+    const span = document.createElement('span');
+    span.textContent = taskText;
 
-creator1.login();
+    // Tick / Untick functionality
+    checkbox.addEventListener('change', function() {
+        if (checkbox.checked) {
+            span.style.textDecoration = 'line-through';
+        } else {
+            span.style.textDecoration = 'none';
+        }
+    });
+
+    // Create Remove button
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Remove';
+
+    // Remove functionality
+    deleteBtn.addEventListener('click', function() {
+        div.remove();
+    });
+
+    // Add elements inside task container
+    div.appendChild(checkbox);
+    div.appendChild(span);
+    div.appendChild(deleteBtn);
+
+    // Display task
+    todolist.appendChild(div);
+
+    // Clear textarea
+    userinput.value = '';
+
+});
