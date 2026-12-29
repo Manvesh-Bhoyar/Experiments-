@@ -1,67 +1,89 @@
+// Creva - Learning Platform
 
-import React from "react";
-import "./App.css";
+const videos = [
+    {
+        id: 1,
+        title: "Learn JavaScript",
+        creator: "Rahul",
+        category: "Programming",
+        likes: 120
+    },
+    {
+        id: 2,
+        title: "Learn Photography",
+        creator: "Amit",
+        category: "Creativity",
+        likes: 250
+    },
+    {
+        id: 3,
+        title: "Learn Guitar",
+        creator: "Rohan",
+        category: "Music",
+        likes: 180
+    }
+];
 
-// Navbar Component
-function Navbar() {
-  return (
-    <nav>
-      <h2>Creva</h2>
+// Display all videos
+function showVideos() {
+    console.log("Welcome to Creva!");
 
-      <div>
-        <a href="#">Home</a>
-        <a href="#">Explore</a>
-        <a href="#">Login</a>
-      </div>
-    </nav>
-  );
+    videos.forEach(function(video) {
+        console.log("------------------");
+        console.log("Title:", video.title);
+        console.log("Creator:", video.creator);
+        console.log("Category:", video.category);
+        console.log("Likes:", video.likes);
+    });
 }
 
-// Video Card Component
-function VideoCard(props) {
-  return (
-    <div className="card">
-      <img src={props.image} alt={props.title} />
-      <h3>{props.title}</h3>
-      <p>{props.creator}</p>
-    </div>
-  );
+// Search video
+function searchVideo(title) {
+    const result = videos.find(function(video) {
+        return video.title.toLowerCase().includes(title.toLowerCase());
+    });
+
+    if (result) {
+        console.log("Video Found:", result.title);
+        console.log("Creator:", result.creator);
+    } else {
+        console.log("Video not found!");
+    }
 }
 
-// Main Component
-function App() {
-  return (
-    <div>
-      <Navbar />
+// Like a video
+function likeVideo(id) {
+    const video = videos.find(function(video) {
+        return video.id === id;
+    });
 
-      <header>
-        <h1>Learn. Create. Explore.</h1>
-        <p>Discover knowledge and creativity with Creva.</p>
-      </header>
-
-      <section className="videos">
-
-        <VideoCard
-          title="Learn Photography"
-          creator="By Rahul"
-          image="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=500"
-        />
-
-        <VideoCard
-          title="Learn Programming"
-          creator="By Aman"
-          image="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500"
-        />
-
-        <VideoCard
-          title="Learn Music"
-          creator="By Priya"
-          image="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500"
-        />
-
-      </section>
-    </div>
-  );
+    if (video) {
+        video.likes++;
+        console.log("Video liked!");
+        console.log("Total Likes:", video.likes);
+    } else {
+        console.log("Invalid video ID!");
+    }
 }
 
-export default App;
+// Filter videos by category
+function filterCategory(category) {
+    const filteredVideos = videos.filter(function(video) {
+        return video.category.toLowerCase() === category.toLowerCase();
+    });
+
+    console.log("Category:", category);
+
+    filteredVideos.forEach(function(video) {
+        console.log(video.title);
+    });
+}
+
+// Run functions
+showVideos();
+
+searchVideo("JavaScript");
+
+likeVideo(1);
+
+filterCategory("Music");
