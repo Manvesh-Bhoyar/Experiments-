@@ -1,12 +1,16 @@
+import { useState } from 'react';
 
 function App() {
 
-  let count = 0;
+  let [count,SetCount] = useState(0);
+
+  // let count = 0;
 
   function incrasenumber() {
     count++;
-    const para = document.querySelector('p');
-    para.textContent = `Counter: ${count}`;
+    SetCount(count);
+    // const para = document.querySelector('p');
+    // para.textContent = `Counter: ${count}`;
   }
 
   return (
